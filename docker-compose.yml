@@ -1,0 +1,7 @@
+services:
+  rampup-backend:
+    build:
+      context: ./backend
+    container_name: rampup-backend
+    ports:
+      - "8080:8080"

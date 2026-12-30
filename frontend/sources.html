@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knowledge Base &amp; Ingestion — RampUp</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="./tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-alabaster text-on-surface font-body">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden flex items-center justify-between px-gutter-md py-gutter-sm bg-deep-plum text-on-deep-plum border-b border-deep-plum-hover">
+      <div class="flex items-center gap-gutter-sm">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="7" fill="#7C3AED"/>
+          <path d="M7 20V16H11V12H15V8H21" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M21 5L21.7 6.8L23.5 7.5L21.7 8.2L21 10L20.3 8.2L18.5 7.5L20.3 6.8L21 5Z" fill="#0D9488"/>
+        </svg>
+        <span class="font-headline text-headline-md text-on-deep-plum">RampUp</span>
+      </div>
+      <button type="button" id="mobile-menu-btn" aria-label="Toggle navigation" class="inline-flex items-center justify-center w-9 h-9 rounded text-on-deep-plum hover:bg-deep-plum-hover">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </header>
+
+    <!-- Persistent Deep Plum Left Sidebar -->
+    <aside id="app-sidebar" class="hidden lg:flex lg:flex-col lg:w-[260px] lg:shrink-0 bg-deep-plum text-on-deep-plum min-h-screen justify-between p-gutter-lg">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-sm px-gutter-xs">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#7C3AED"/>
+            <path d="M7.5 23V18.5H12.5V14H17.5V9.5H23" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M23.5 5.5L24.3 7.7L26.5 8.5L24.3 9.3L23.5 11.5L22.7 9.3L20.5 8.5L22.7 7.7L23.5 5.5Z" fill="#0D9488"/>
+          </svg>
+          <span class="font-headline text-headline-md text-on-deep-plum tracking-tight">RampUp</span>
+        </div>
+
+        <nav aria-label="Primary" class="flex flex-col gap-gutter-xs">
+          <a href="./index.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-on-deep-plum/80 hover:bg-deep-plum-hover hover:text-on-deep-plum font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">space_dashboard</span>
+            <span>Onboarding Hub</span>
+          </a>
+          <a href="./sources.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-electric-violet text-on-electric-violet font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
+            <span>Knowledge Base</span>
+          </a>
+          <a href="./chat.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-on-deep-plum/80 hover:bg-deep-plum-hover hover:text-on-deep-plum font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">forum</span>
+            <span>RAG Assistant</span>
+          </a>
+          <a href="./quizzes.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-on-deep-plum/80 hover:bg-deep-plum-hover hover:text-on-deep-plum font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">quiz</span>
+            <span>Skill Quizzes</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-deep-plum-hover flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-electric-violet text-on-electric-violet flex items-center justify-center font-label text-label-md shrink-0">
+          MP
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-md text-on-deep-plum">Maya Patel</span>
+          <span class="font-mono text-mono-sm text-on-deep-plum/70 tabular-nums">Week 1 • 72% Ramped</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 p-gutter-lg lg:p-page-margin max-w-[1180px] w-full mx-auto flex flex-col gap-gutter-lg">
+
+      <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-on-surface">Knowledge Base &amp; Ingestion</h1>
+          <p class="font-body text-body-md text-on-surface-variant">Upload training documents or ingest internal URLs to power grounded RAG answers.</p>
+        </div>
+        <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">6 sources • 482 chunks indexed</span>
+      </header>
+
+      <!-- Upload Zone & URL Ingestion -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <!-- Drag-and-drop Upload Zone -->
+        <section aria-label="Document upload" class="lg:col-span-7 bg-surface-container-lowest border border-hairline-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-md text-on-surface">Upload Training Documents</h2>
+            <span class="font-mono text-mono-sm text-on-surface-variant">PDF, Markdown, DOCX</span>
+          </div>
+
+          <div id="dropzone" class="border-2 border-dashed border-hairline-border hover:border-electric-violet rounded-md bg-alabaster p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-sm transition-colors duration-state-change">
+            <span class="w-11 h-11 rounded-full bg-electric-violet-soft text-on-electric-violet-soft flex items-center justify-center" aria-hidden="true">
+              <span class="material-symbols-outlined text-[22px]">cloud_upload</span>
+            </span>
+            <p class="font-label text-label-lg text-on-surface">Drag and drop files here</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Supports .pdf, .md, and .docx up to 25 MB per file.</p>
+            <button type="button" id="browse-btn" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-electric-violet text-on-electric-violet font-label text-label-md hover:bg-deep-plum-hover transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+              <span>Select Files</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Ingest Training URL Card -->
+        <section aria-label="Ingest Training URL" class="lg:col-span-5 bg-surface-container-lowest border border-hairline-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-md text-on-surface">Ingest Training URL</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Crawl a Notion export, Confluence page, or internal API reference.</p>
+          </div>
+
+          <form id="ingest-url-form" class="flex flex-col gap-gutter-md">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Training URL</span>
+              <input type="url" id="ingest-url-input" required placeholder="https://docs.acme.internal/api-gateway-v2" class="w-full rounded border border-hairline-border bg-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-electric-violet focus:ring-2 focus:ring-electric-violet/20 focus:outline-none">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Auto-chunks every 512 tokens with 64-token overlap.</span>
+            </label>
+
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-electric-violet text-on-electric-violet font-label text-label-lg hover:bg-deep-plum-hover transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Ingest Training URL</span>
+            </button>
+          </form>
+        </section>
+      </div>
+
+      <!-- Indexed Sources Table -->
+      <section aria-label="Indexed Sources" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface">Indexed Sources</h2>
+          <div class="relative w-full sm:w-72">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" aria-hidden="true">
+              <span class="material-symbols-outlined text-[18px]">search</span>
+            </span>
+            <input type="search" id="sources-search" placeholder="Filter sources..." class="w-full rounded border border-hairline-border bg-surface-container-lowest pl-10 pr-gutter-md py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-electric-violet focus:ring-2 focus:ring-electric-violet/20 focus:outline-none">
+          </div>
+        </div>
+
+        <!-- COMPONENT: table-standard -->
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface-container-lowest border border-hairline-border rounded-md overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-hairline-border bg-surface-container-low">
+                <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Document</span></th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Type</span></th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Chunks</span></th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Status</span></th>
+                <th scope="col" class="px-gutter-lg py-3 text-right font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Action</span></th>
+              </tr>
+            </thead>
+            <tbody id="sources-tbody" class="divide-y divide-hairline-border">
+              <tr class="hover:bg-surface-container-low/60 transition-colors duration-state-change">
+                <td class="px-gutter-lg py-3.5">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Engineering Handbook 2026</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant">DOC-1042 • Updated 2d ago</span>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-3.5"><span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">PDF</span></td>
+                <td class="px-gutter-md py-3.5"><span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">128 chunks</span></td>
+                <td class="px-gutter-md py-3.5">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-verified-teal-soft text-on-verified-teal-soft border border-verified-teal/20 font-label text-label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-verified-teal" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm">Indexed</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-3.5 text-right">
+                  <button type="button" aria-label="Delete Engineering Handbook 2026" class="delete-row-btn inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-container-low/60 transition-colors duration-state-change">
+                <td class="px-gutter-lg py-3.5">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">API Gateway v2 Auth Spec</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant">DOC-1089 • Updated 1d ago</span>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-3.5"><span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">MD</span></td>
+                <td class="px-gutter-md py-3.5"><span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">84 chunks</span></td>
+                <td class="px-gutter-md py-3.5">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-verified-teal-soft text-on-verified-teal-soft border border-verified-teal/20 font-label text-label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-verified-teal" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm">Indexed</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-3.5 text-right">
+                  <button type="button" aria-label="Delete API Gateway v2 Auth Spec" class="delete-row-btn inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-container-low/60 transition-colors duration-state-change">
+                <td class="px-gutter-lg py-3.5">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Security &amp; SOC2 Runbook</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant">DOC-1104 • Updated 6h ago</span>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-3.5"><span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">PDF</span></td>
+                <td class="px-gutter-md py-3.5"><span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">96 chunks</span></td>
+                <td class="px-gutter-md py-3.5">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-verified-teal-soft text-on-verified-teal-soft border border-verified-teal/20 font-label text-label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-verified-teal" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm">Indexed</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-3.5 text-right">
+                  <button type="button" aria-label="Delete Security & SOC2 Runbook" class="delete-row-btn inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-container-low/60 transition-colors duration-state-change">
+                <td class="px-gutter-lg py-3.5">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Incident Response Playbook</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant">DOC-1118 • Updated 14m ago</span>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-3.5"><span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">DOCX</span></td>
+                <td class="px-gutter-md py-3.5"><span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">62 chunks</span></td>
+                <td class="px-gutter-md py-3.5">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm">Processing</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-3.5 text-right">
+                  <button type="button" aria-label="Delete Incident Response Playbook" class="delete-row-btn inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-container-low/60 transition-colors duration-state-change">
+                <td class="px-gutter-lg py-3.5">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Production Observability Wiki</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant">DOC-1121 • Updated 4d ago</span>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-3.5"><span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">URL</span></td>
+                <td class="px-gutter-md py-3.5"><span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">112 chunks</span></td>
+                <td class="px-gutter-md py-3.5">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-verified-teal-soft text-on-verified-teal-soft border border-verified-teal/20 font-label text-label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-verified-teal" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm">Indexed</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-3.5 text-right">
+                  <button type="button" aria-label="Delete Production Observability Wiki" class="delete-row-btn inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const sidebar = document.getElementById('app-sidebar');
+      if (menuBtn && sidebar) {
+        menuBtn.addEventListener('click', function () {
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('flex');
+        });
+      }
+
+      const tbody = document.getElementById('sources-tbody');
+      const searchInput = document.getElementById('sources-search');
+      const urlForm = document.getElementById('ingest-url-form');
+      const urlInput = document.getElementById('ingest-url-input');
+
+      if (tbody) {
+        tbody.addEventListener('click', function (e) {
+          const btn = e.target.closest('.delete-row-btn');
+          if (btn) {
+            const row = btn.closest('tr');
+            if (row) row.remove();
+          }
+        });
+      }
+
+      if (searchInput && tbody) {
+        searchInput.addEventListener('input', function () {
+          const q = searchInput.value.toLowerCase();
+          Array.from(tbody.querySelectorAll('tr')).forEach(function (tr) {
+            tr.hidden = !tr.textContent.toLowerCase().includes(q);
+          });
+        });
+      }
+
+      if (urlForm && urlInput && tbody) {
+        urlForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const val = urlInput.value.trim();
+          if (!val) return;
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-surface-container-low/60 transition-colors duration-state-change';
+          tr.innerHTML =
+            '<td class="px-gutter-lg py-3.5"><div class="flex flex-col"><span class="font-label text-label-lg text-on-surface">' +
+            val.replace(/^https?:\/\//, '') +
+            '</span><span class="font-mono text-mono-sm text-on-surface-variant">DOC-1129 • Just now</span></div></td>' +
+            '<td class="px-gutter-md py-3.5"><span class="font-mono text-mono-sm text-on-surface-variant">URL</span></td>' +
+            '<td class="px-gutter-md py-3.5"><span class="font-mono text-mono-sm text-on-surface tabular-nums">0 chunks</span></td>' +
+            '<td class="px-gutter-md py-3.5"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span><span>Processing</span></span></td>' +
+            '<td class="px-gutter-lg py-3.5 text-right"><button type="button" aria-label="Delete URL source" class="delete-row-btn inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-error-container hover:text-on-error-container"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button></td>';
+          tbody.prepend(tr);
+          urlInput.value = '';
+        });
+      }
+    })();
+  </script>
+  <script src="./app.js"></script>
+</body>
+</html>
